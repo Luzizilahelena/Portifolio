@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luzizila Helena Nzila — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    background: #06060d;
+    --accent: #6E5EF0;
+    --accent-2: color-mix(in oklab, var(--accent) 55%, #ffffff);
+    --accent-dim: color-mix(in srgb, var(--accent) 13%, transparent);
+    --accent-line: color-mix(in srgb, var(--accent) 38%, transparent);
+    --accent-glow: color-mix(in srgb, var(--accent) 30%, transparent);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    color: #ECECF3;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #06060d; }
+  ::-webkit-scrollbar-thumb { background: #23233a; border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: #33334f; }
+  ::selection { background: var(--accent); color: #fff; }
+
+  @keyframes pf-blink { 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  @keyframes pf-pulse { 0%{box-shadow:0 0 0 0 var(--accent-glow);} 70%{box-shadow:0 0 0 10px transparent;} 100%{box-shadow:0 0 0 0 transparent;} }
+
+  /* Page wrapper */
+  .page {
+    min-height: 100vh; width: 100%;
+    background: #06060d;
+    background-image: radial-gradient(900px 520px at 78% 8%, rgba(110,94,240,0.12), transparent 60%);
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    height: 78px; display: flex; align-items: center;
+    justify-content: space-between; gap: 24px; padding: 0 56px;
+    background: rgba(6,6,13,0.72); backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 2px;
+    background: none; border: none; cursor: pointer; padding: 8px;
+    color: #ECECF3; font-family: 'JetBrains Mono', monospace;
+    font-size: 26px; font-weight: 700; letter-spacing: -1px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-btn {
+    position: relative; background: none; border: none; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 500;
+    color: #9A9AAE; padding: 10px 16px; letter-spacing: .2px;
+    transition: color .2s;
+  }
+  .nav-btn:hover { color: #ECECF3; }
+  .nav-btn .nav-ul {
+    position: absolute; left: 16px; right: 16px; bottom: 2px;
+    height: 2px; background: var(--accent); opacity: 0; transition: opacity .2s;
+  }
+  .nav-btn.active { color: #F4F4F8; }
+  .nav-btn.active .nav-ul { opacity: 1; }
+  .nav-cv {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+    cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600;
+    color: #ECECF3; padding: 12px 20px; border-radius: 0;
+    transition: background .18s, border-color .18s;
+  }
+  .nav-cv:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.22); }
+
+  /* SECTIONS */
+  .section { max-width: 1320px; margin: 0 auto; padding: 30px 56px 80px; }
+  .section-title {
+    display: inline-flex; align-items: center; gap: 13px;
+    font-size: 26px; font-weight: 600; letter-spacing: -0.4px;
+    margin: 0 0 34px; color: #F4F4F8;
+  }
+  .section-title .code-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px; color: var(--accent-2);
+  }
+
+  /* HERO */
+  #inicio {
+    position: relative; max-width: 1320px; margin: 0 auto;
+    padding: 72px 56px 60px;
+    display: grid; grid-template-columns: minmax(0,1fr) 560px;
+    gap: 40px; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 0; padding: 9px 14px;
+  }
+  .hero-badge-text {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+    font-weight: 500; letter-spacing: 2px; color: #B8B8CC;
+  }
+  .hero-badge-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.16); }
+  .hero-badge-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 17px;
+    font-weight: 700; font-style: italic; color: var(--accent-2);
+  }
+  .hero-name {
+    font-size: 72px; line-height: 1.0; font-weight: 700;
+    letter-spacing: -2px; margin: 26px 0 0; color: #F4F4F8;
+  }
+  .hero-title {
+    font-size: 26px; font-weight: 500; color: var(--accent-2);
+    margin-top: 14px; letter-spacing: -0.3px;
+  }
+  .hero-bio {
+    font-size: 17px; line-height: 1.7; color: #9A9AAE;
+    max-width: 480px; margin: 22px 0 0;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 14px; margin-top: 36px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); border: none; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 600;
+    color: #fff; padding: 15px 26px; border-radius: 0;
+    box-shadow: 0 8px 26px var(--accent-glow);
+    transition: filter .18s, transform .15s;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: none; border: none; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 600;
+    color: #D7D7E3; padding: 15px 14px; transition: color .15s;
+  }
+  .btn-ghost:hover { color: #fff; }
+  .hero-socials { display: flex; align-items: center; gap: 12px; margin-top: 34px; }
+  .social-icon {
+    width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.10); border-radius: 0; color: #9A9AAE;
+    text-decoration: none; transition: color .15s, border-color .15s, background .15s;
+  }
+  .social-icon:hover { color: #fff; border-color: var(--accent-line); background: var(--accent-dim); }
+
+  /* Portrait */
+  .portrait-wrap {
+    position: relative; height: 520px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .portrait-svg { position: absolute; inset: 0; z-index: 1; overflow: visible; }
+  .portrait-img {
+    position: relative; z-index: 2; width: 330px; height: 420px;
+    border-radius: 0; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    background: #0d0d1a;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .portrait-placeholder {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 64px; font-weight: 700; color: var(--accent-2);
+    opacity: .25; letter-spacing: -2px;
+  }
+  .portrait-card {
+    position: absolute; z-index: 3; right: -6px; bottom: 34px;
+    display: flex; align-items: center; gap: 16px;
+    background: rgba(13,13,24,0.92); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.10); border-radius: 0;
+    padding: 18px 22px; box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+  }
+  .portrait-card-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 42px;
+    font-weight: 700; font-style: italic; color: #F4F4F8; line-height: 1;
+  }
+  .portrait-card-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    font-weight: 500; letter-spacing: 1.5px; color: #B8B8CC; line-height: 1.5;
+  }
+  .portrait-card-sub { font-size: 13px; color: #8585A0; margin-top: 6px; }
+
+  /* PROJECTS */
+  .projects-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; margin-bottom: 34px;
+  }
+  .btn-link {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: none; border: none; cursor: pointer;
+    font-family: inherit; font-size: 14.5px; font-weight: 500;
+    color: #9A9AAE; transition: color .15s;
+  }
+  .btn-link:hover { color: #fff; }
+  .project-row { display: flex; gap: 24px; align-items: stretch; }
+  .project-rail {
+    flex: none; width: 34px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .project-node {
+    width: 34px; height: 34px; flex: none; border-radius: 50%;
+    border: 1px solid var(--accent-line); background: #0c0c18;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    font-weight: 700; color: var(--accent-2);
+  }
+  .project-line {
+    width: 1.5px; flex: 1; min-height: 24px; margin: 6px 0;
+    background: linear-gradient(to bottom, var(--accent-line), rgba(255,255,255,0.06));
+  }
+  .project-card {
+    flex: 1; min-width: 0; margin-bottom: 20px;
+    text-align: left; cursor: pointer; font-family: inherit;
+    display: flex; gap: 0; background: #0b0b15;
+    border: 1px solid rgba(255,255,255,0.07); border-radius: 0;
+    overflow: hidden; transition: border-color .18s, transform .18s, box-shadow .18s;
+    text-decoration: none; color: inherit;
+  }
+  .project-card:hover {
+    border-color: var(--accent-line); transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .project-body { flex: 1; min-width: 0; padding: 26px 28px; position: relative; }
+  .project-arrow {
+    position: absolute; top: 22px; right: 22px;
+    width: 34px; height: 34px;
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 0;
+    display: flex; align-items: center; justify-content: center; color: #9A9AAE;
+  }
+  .project-name {
+    font-size: 21px; font-weight: 600; color: #F4F4F8;
+    margin: 0; letter-spacing: -0.3px; padding-right: 44px;
+  }
+  .project-desc {
+    font-size: 14.5px; line-height: 1.6; color: #8E8EA2;
+    margin: 12px 0 18px; max-width: 420px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500;
+    color: #B0B0C4; background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 0; padding: 6px 11px;
+  }
+  .project-img {
+    flex: none; width: 320px; position: relative; background: #08080f;
+    display: flex; align-items: center; justify-content: center; min-height: 178px;
+  }
+  .project-img-placeholder {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px;
+    color: rgba(255,255,255,0.15); letter-spacing: 1px; text-align: center; padding: 20px;
+  }
+  .project-img-gradient {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, #0b0b15 0%, rgba(11,11,21,0) 40%);
+    pointer-events: none;
+  }
+
+  /* SOBRE */
+  .sobre-grid { display: grid; grid-template-columns: minmax(0,1fr) 380px; gap: 36px; align-items: start; }
+  .sobre-bio {
+    background: #0b0b15; border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 0; padding: 34px 36px;
+  }
+  .sobre-bio p {
+    font-size: 17px; line-height: 1.78; color: #C4C4D4; margin: 0;
+  }
+  .sobre-bio p + p { margin-top: 20px; color: #9A9AAE; }
+  .sobre-bio strong { color: #fff; font-weight: 500; }
+  .sobre-cards { display: flex; flex-direction: column; gap: 14px; }
+  .sobre-card {
+    display: flex; align-items: center; gap: 16px;
+    background: #0b0b15; border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 0; padding: 20px 22px;
+  }
+  .sobre-card-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+    color: #7A7A92; font-family: 'JetBrains Mono', monospace;
+  }
+  .sobre-card-value { font-size: 16px; color: #ECECF3; margin-top: 3px; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .skill-card {
+    background: #0b0b15; border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 0; padding: 26px 28px;
+  }
+  .skill-cat {
+    display: flex; align-items: center; gap: 11px; margin-bottom: 18px;
+  }
+  .skill-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 0 4px var(--accent-dim);
+  }
+  .skill-cat h3 { font-size: 16px; font-weight: 600; color: #ECECF3; margin: 0; letter-spacing: .2px; }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .cert-card {
+    background: #0b0b15; border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 0; padding: 28px 26px;
+    transition: border-color .18s;
+  }
+  .cert-card:hover { border-color: var(--accent-line); }
+  .cert-icon {
+    width: 46px; height: 46px; border-radius: 0;
+    background: var(--accent-dim); border: 1px solid var(--accent-line);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+  }
+  .cert-org {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    font-weight: 500; letter-spacing: 1.5px; color: var(--accent-2);
+  }
+  .cert-title {
+    font-size: 18px; font-weight: 600; color: #F4F4F8;
+    margin: 10px 0 0; letter-spacing: -0.2px; line-height: 1.3;
+  }
+  .cert-year { font-size: 13.5px; color: #7A7A92; margin-top: 10px; }
+
+  /* CONTACTO */
+  .contact-box {
+    background: #0b0b15; border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 0; padding: 48px 52px;
+    display: grid; grid-template-columns: minmax(0,1fr) 440px;
+    gap: 48px; align-items: start;
+    background-image: radial-gradient(600px 300px at 10% 0%, var(--accent-dim), transparent 60%);
+  }
+  .contact-heading {
+    font-size: 38px; font-weight: 700; letter-spacing: -1px;
+    margin: 0; color: #F4F4F8; line-height: 1.1;
+  }
+  .contact-sub {
+    font-size: 16px; line-height: 1.7; color: #9A9AAE;
+    margin: 20px 0 32px; max-width: 380px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 13px;
+    color: #D7D7E3; font-size: 16px; text-decoration: none; transition: color .15s;
+  }
+  .contact-link:hover { color: #fff; }
+  .contact-link-icon {
+    width: 42px; height: 42px; flex: none;
+    border: 1px solid rgba(255,255,255,0.10); border-radius: 0;
+    display: flex; align-items: center; justify-content: center; color: var(--accent-2);
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 0; padding: 14px 16px;
+    font-family: inherit; font-size: 15px; color: #ECECF3; outline: none;
+    transition: border-color .18s;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--accent-line); }
+  .contact-form textarea { resize: vertical; }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: #5C5C72; }
+  .btn-submit {
+    margin-top: 4px; background: var(--accent); border: none;
+    cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600;
+    color: #fff; padding: 15px 24px; border-radius: 0;
+    transition: filter .18s;
+  }
+  .btn-submit:hover { filter: brightness(1.08); }
+  .btn-submit.sent {
+    background: rgba(110,94,240,0.18); border: 1px solid var(--accent-line);
+    cursor: default;
+  }
+
+  /* FOOTER */
+  .footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px; margin-top: 36px; padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #7A7A92;
+  }
+  .footer-brand .code-icon { color: var(--accent-2); }
+  .footer-copy { font-size: 13px; color: #5C5C72; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .nav { padding: 0 24px; }
+    #inicio, .section { padding-left: 24px; padding-right: 24px; }
+    #inicio { grid-template-columns: 1fr; }
+    .portrait-wrap { height: 320px; }
+    .portrait-img { width: 240px; height: 300px; }
+    .sobre-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: repeat(2,1fr); }
+    .contact-box { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .nav { padding: 0 16px; }
+    .nav-links { display: none; }
+    #inicio, .section { padding-left: 16px; padding-right: 16px; }
+    .hero-name { font-size: 48px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .certs-grid { grid-template-columns: 1fr; }
+    .project-img { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <header class="nav">
+    <nav class="nav-links">
+      <button class="nav-btn active" data-nav="inicio" onclick="navScrollTo('inicio')">Início<span class="nav-ul"></span></button>
+      <button class="nav-btn" data-nav="sobre" onclick="navScrollTo('sobre')">Sobre mim<span class="nav-ul"></span></button>
+      <button class="nav-btn" data-nav="projetos" onclick="navScrollTo('projetos')">Projetos<span class="nav-ul"></span></button>
+      <button class="nav-btn" data-nav="skills" onclick="navScrollTo('skills')">Skills<span class="nav-ul"></span></button>
+      <button class="nav-btn" data-nav="certificacoes" onclick="navScrollTo('certificacoes')">Certificações<span class="nav-ul"></span></button>
+      <button class="nav-btn" data-nav="contacto" onclick="navScrollTo('contacto')">Contacto<span class="nav-ul"></span></button>
+    </nav>
+    <button class="nav-cv" onclick="downloadCV()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+      Download CV
+    </button>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio">
+    <div style="position:relative;z-index:2;">
+      <div class="hero-badge">
+        <span class="hero-badge-text">CADÊTE NÍVEL TRANSCENDER</span>
+        <span class="hero-badge-sep"></span>
+        <span class="hero-badge-num">42</span>
+      </div>
+      <h1 class="hero-name">Luzizila Helena Nzila</h1>
+      <div class="hero-title">Engenheira de Software | Técnico de Eletrónica e Telecomunicações</div>
+      <p class="hero-bio"> Apaixonada por desenvolvimento de software, cibersegurança e inovação. Procuro criar soluções tecnológicas com impacto real e transformar ideias em produtos úteis e acessíveis. </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="navScrollTo('projetos')">
+          Ver projetos
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </button>
+        <button class="btn-ghost" onclick="navScrollTo('sobre')">
+          Sobre mim
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="hero-socials">
+        <a href="https://github.com/LuzizilaHelena" target="_blank" title="GitHub" class="social-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" title="LinkedIn" class="social-icon">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM10 9h3.8v1.64h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.55 4.78 5.87V21H18.4v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H10z"/></svg>
+        </a>
+        <a href="mailto:luzizilahelena687@gmail.com" title="Email" class="social-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Portrait -->
+    <div class="portrait-wrap">
+      <svg class="portrait-svg" viewBox="0 0 560 520" width="560" height="520" fill="none">
+        <g stroke="var(--accent-line)" stroke-width="1.2">
+          <path d="M30 250 H120 L150 220 H230"/>
+          <path d="M20 330 H100 L130 360 H210"/>
+          <path d="M540 150 H440 L410 180 H330"/>
+          <path d="M548 250 H470 L440 220"/>
+          <path d="M530 360 H450 L420 330 H360"/>
+          <path d="M280 30 V90 L310 120"/>
+          <path d="M210 500 H300 L330 470"/>
+        </g>
+        <g fill="var(--accent-2)">
+          <circle cx="30" cy="250" r="3.5"/>
+          <circle cx="20" cy="330" r="3.5"/>
+          <circle cx="540" cy="150" r="3.5"/>
+          <circle cx="548" cy="250" r="3.5"/>
+          <circle cx="530" cy="360" r="3.5"/>
+          <circle cx="280" cy="30" r="3.5"/>
+          <circle cx="330" cy="470" r="3.5"/>
+        </g>
+        <g fill="rgba(255,255,255,0.22)">
+          <circle cx="150" cy="220" r="2"/><circle cx="130" cy="360" r="2"/>
+          <circle cx="410" cy="180" r="2"/><circle cx="440" cy="220" r="2"/>
+          <circle cx="420" cy="330" r="2"/><circle cx="310" cy="120" r="2"/>
+        </g>
+        <circle cx="280" cy="260" r="195" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      </svg>
+      <div class="portrait-img">
+        <img src="assets/portifolio.png" alt="Helena Luzizila" style="width:100%;height:100%;object-fit:cover;object-position:center top;">
+      </div>
+      <div class="portrait-card">
+        <span class="portrait-card-num">42</span>
+        <div>
+          <div class="portrait-card-label">TRANSCENDER</div>
+          <div class="portrait-card-sub">42 Luanda</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MIM -->
+  <section id="sobre" class="section">
+    <h2 class="section-title">
+      Sobre mim
+    </h2>
+    <div class="sobre-grid">
+      <div class="sobre-bio">
+        <p> Sou Software Engineer formada pela 42 Luanda e técnica de Eletrónica e Telecomunicações. A minha jornada na 42 moldou a forma como abordo problemas: aprender fazendo, iterar rapidamente e colaborar em equipa. </p>
+        <p> Ao longo da minha formação desenvolvi projetos em C, C++, Python e tecnologias web, explorando áreas como desenvolvimento full-stack, programação de sistemas, redes, blockchain e cibersegurança. </p>
+        <p> Em 2026, participei no Hackathon de Cibersegurança da ANGOTIC, onde a minha equipa conquistou o 1.º lugar com a solução WethID, uma plataforma de identidade digital soberana baseada em blockchain. </p>
+        <p> Realizei também um estágio na SLB (Schlumberger), adquirindo experiência em ambientes industriais e fortalecendo competências em resolução de problemas, trabalho em equipa, disciplina e adaptação a processos corporativos. Tenho especial interesse em desenvolvimento de software, cibersegurança, blockchain e na criação de soluções tecnológicas que gerem impacto positivo. </p>
+      </div>
+      <div class="sobre-cards">
+        <div class="sobre-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div>
+            <div class="sobre-card-label">LOCALIZAÇÃO</div>
+            <div class="sobre-card-value">Luanda, Angola</div>
+          </div>
+        </div>
+        <div class="sobre-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5"/></svg>
+          <div>
+            <div class="sobre-card-label">FORMAÇÃO</div>
+            <div class="sobre-card-value">42 Luanda · Software Engineering</div>
+          </div>
+        </div>
+        <div class="sobre-card">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+          <div>
+            <div class="sobre-card-label">FOCO</div>
+            <div class="sobre-card-value">Software · Cybersecurity · Blockchain</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA -->
+  <section id="experiencia" class="section">
+    <h2 class="section-title">
+      <span class="code-icon"></span> Experiência
+    </h2>
+    <div class="project-row">
+      <div class="project-rail">
+        <div class="project-node">01</div>
+      </div>
+      <div class="project-card">
+        <div class="project-body">
+          <h3 class="project-name">SLB (Schlumberger) — Estagiária</h3>
+          <p class="project-desc">Realizei estágio na SLB (Schlumberger), onde tive contacto com processos industriais e ambientes técnicos de elevada exigência. A experiência permitiu desenvolver competências em trabalho em equipa, análise de problemas, disciplina e adaptação a processos corporativos.</p>
+          <div class="tags">
+            <span class="tag">Problem Solving</span>
+            <span class="tag">Teamwork</span>
+            <span class="tag">Industrial Environment</span>
+            <span class="tag">Operations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS -->
+  <section id="projetos" class="section">
+    <div class="projects-header">
+      <h2 class="section-title">Projetos em destaque</h2>
+      <button class="btn-link" onclick="window.open('https://github.com/LuzizilaHelena','_blank')">
+        Ver todos os projetos
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;">
+
+      <!-- Project 01 -->
+      <div class="project-row">
+        <div class="project-rail">
+          <div class="project-node">01</div>
+          <div class="project-line"></div>
+        </div>
+        <a class="project-card" href="#projetos">
+          <div class="project-body">
+            <div class="project-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </div>
+            <h3 class="project-name">Sistema de Simulação de Inundações</h3>
+            <p class="project-desc">Plataforma desenvolvida para modelar e simular cenários de inundações, permitindo analisar riscos, identificar áreas vulneráveis e apoiar a prevenção, a gestão de riscos e a tomada de decisões em situações de emergência, contribuindo para uma resposta mais eficiente a desastres naturais.</p>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">React</span>
+              <span class="tag">Simulation</span>
+              <span class="tag">Risk Analysis</span>
+              <span class="tag">Data Visualization</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Project 02 -->
+      <div class="project-row">
+        <div class="project-rail">
+          <div class="project-node">02</div>
+          <div class="project-line"></div>
+        </div>
+        <a class="project-card" href="#projetos">
+          <div class="project-body">
+            <div class="project-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </div>
+            <h3 class="project-name">WethID</h3>
+            <p class="project-desc">Plataforma de identidade digital soberana desenvolvida durante o Hackathon de Cibersegurança da ANGOTIC 2026. A solução combina Blockchain, autenticação biométrica em tempo real e verificação de identidade para promover maior segurança, confiança e proteção contra fraudes em ambientes digitais.</p>
+            <div class="tags">
+              <span class="tag">Cybersecurity</span>
+              <span class="tag">Blockchain</span>
+              <span class="tag">Biometrics</span>
+              <span class="tag">Digital Identity</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Project 03 -->
+      <div class="project-row">
+        <div class="project-rail">
+          <div class="project-node">03</div>
+          <div class="project-line"></div>
+        </div>
+        <a class="project-card" href="#projetos">
+          <div class="project-body">
+            <div class="project-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </div>
+            <h3 class="project-name">Together</h3>
+            <p class="project-desc">Plataforma de streaming e interação em tempo real concebida para aproximar pessoas geograficamente distantes, proporcionando experiências compartilhadas e a sensação de estarem juntas através de comunicação e entretenimento online.</p>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">NestJS</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">PostgreSQL</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <h2 class="section-title">
+      <span class="code-icon"></span>
+      Skills
+    </h2>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-dot"></span><h3>Desenvolvimento de Software</h3></div>
+        <div class="tags">
+          <span class="tag">C</span>
+          <span class="tag">C++</span>
+          <span class="tag">Python</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Git</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-dot"></span><h3>Cibersegurança e Redes</h3></div>
+        <div class="tags">
+          <span class="tag">Networking</span><span class="tag">TCP/IP</span>
+          <span class="tag">Cybersecurity</span><span class="tag">Blockchain</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-cat"><span class="skill-dot"></span><h3>Ferramentas</h3></div>
+        <div class="tags">
+          <span class="tag">Git</span><span class="tag">Docker</span><span class="tag">Linux</span>
+          <span class="tag">VS Code</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICAÇÕES -->
+  <section id="certificacoes" class="section">
+    <h2 class="section-title">
+      <span class="code-icon"></span>
+      Certificações
+    </h2>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/></svg>
+        </div>
+        <div class="cert-org">42 LUANDA</div>
+        <h3 class="cert-title">Common Core — Software Engineering</h3>
+        <div class="cert-year">2026</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/></svg>
+        </div>
+        <div class="cert-org">EMBAIXADA DOS EUA</div>
+        <h3 class="cert-title">English Language Program</h3>
+        <div class="cert-year">2026</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent-2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/></svg>
+        </div>
+        <div class="cert-org">UNITEL</div>
+        <h3 class="cert-title">Microsoft Excel Básico</h3>
+        <div class="cert-year">2024</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="conquistas" class="section"> <h2 class="section-title"> <span class="code-icon"></span> Conquistas </h2> <div class="certs-grid"> <div class="cert-card"> <div class="cert-org">ANGOTIC 2026</div> <h3 class="cert-title">Vencedora do Hackathon de Cibersegurança </h3> <div class="cert-year"> 1.º Lugar • Equipa Control Z </div> </div> <div class="cert-card"> <div class="cert-org">42 LUANDA</div> <h3 class="cert-title">Cadete Nível Transcender </h3> <div class="cert-year"> Software Engineering </div> </div> <div class="cert-card"> <div class="cert-org">INOVAÇÃO</div> <h3 class="cert-title">Projeto WethID selecionado para continuação e desenvolvimento </h3> <div class="cert-year"> 2026 </div> </div> </div> </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section">
+    <div class="contact-box">
+      <div>
+        <h2 class="contact-heading">Vamos construir<br>algo juntos.</h2>
+        <p class="contact-sub">Estou aberta a oportunidades em desenvolvimento de software, desenvolvimento web, cibersegurança e projetos tecnológicos que gerem impacto real.</p>
+        <div class="contact-links">
+          <a href="mailto:luzizilahelena687@gmail.com" class="contact-link">
+            <span class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            luzizilahelena687@gmail.com
+          </a>
+          <div class="contact-link" style="cursor:default;">
+            <span class="contact-link-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            Luanda, Angola
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <input type="text" placeholder="O teu nome" required>
+        <input type="email" placeholder="O teu email" required>
+        <textarea placeholder="A tua mensagem" rows="4" required></textarea>
+        <button type="submit" class="btn-submit" id="submit-btn">Enviar mensagem</button>
+      </form>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-brand"><span class="code-icon"></span>Luzizila Helena Nzila</div>
+    </footer>
+  </section>
+
+</div>
+
+<script>
+  const NAV_IDS = ["inicio","sobre","experiencia","projetos","skills","certificacoes","conquistas","contacto"];
+
+  function navScrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function applyNav(active) {
+    document.querySelectorAll("[data-nav]").forEach(btn => {
+      const on = btn.getAttribute("data-nav") === active;
+      btn.classList.toggle("active", on);
+    });
+  }
+
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY + 120;
+    let active = NAV_IDS[0];
+    for (const id of NAV_IDS) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= y) active = id;
+    }
+    applyNav(active);
+  }, { passive: true });
+
+  function downloadCV() {
+    alert("CV em breve disponível para download.");
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    const name = form.elements[0].value;
+    const email = form.elements[1].value;
+    const message = form.elements[2].value;
+
+    const subject = encodeURIComponent("Mensagem do Portfolio — " + name);
+    const body = encodeURIComponent("Nome: " + name + "\nEmail: " + email + "\n\nMensagem:\n" + message);
+
+    window.location.href = "mailto:luzizilahelena687@gmail.com?subject=" + subject + "&body=" + body;
+
+    const btn = document.getElementById("submit-btn");
+    btn.textContent = "Mensagem enviada ✓";
+    btn.classList.add("sent");
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
